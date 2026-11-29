@@ -5,7 +5,7 @@
   <title>Home</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * {
@@ -345,17 +345,30 @@
         padding-left: 9px;
       }
 
-      #userId {
-        max-width: 91px;
-        padding: 6px 7px;
-        font-size: 10px;
-      }
+     #userId {
+  position: fixed;
+  left: 60px;
+  top: 15px;
+  z-index: 999;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: green;
+  color: white;
+  font-weight: bold;
+}
 
-      #wallet {
-        min-width: 82px;
-        padding: 12px 8px;
-        font-size: 15px;
-      }
+#wallet {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: red;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
 
       .btn {
         grid-template-columns: minmax(0, 1fr) 94px;
@@ -392,7 +405,8 @@
   <div class="toolbar">
     <div class="leftTools">
       <div id="menuBtn" onclick="openMenu()">☰</div>
-      <div id="userId">ID: 0000</div>
+     <div id="userId">ID: 0000</div>
+<div id="wallet" onclick="goWallet()">₹ 0</div>
     </div>
 
     <div class="brandLogo">
@@ -432,126 +446,39 @@
   <script src="menu.js"></script>
 
   <script>
-    const user = JSON.parse(localStorage.getItem("user"));
+   const user = JSON.parse(localStorage.getItem("user"));
 
-    if(!user){
-      window.location.href = "index.html";
-    }
+if (!user) {
+  window.location.href = "index.html";
+}
 
-    const client = supabase.createClient(
-      "https://katbdbzoufiblnnsoxkk.supabase.co",
-      "sb_publishable_--fdpQMmSlUyt2ywjUErgQ_LXGvQH-a"
-    );
+const client = supabase.createClient(
+  "https://katbdbzoufiblnnsoxkk.supabase.co",
+  "sb_publishable_--fdpQMmSlUyt2ywjUErgQ_LXGvQH-a"
+);
 
-   async function loadWallet(){
+async function loadWallet() {
   const { data } = await client
     .from("login")
     .select("balance")
     .eq("id", user.id)
     .single();
 
-  if(data){
+  if (data) {
     document.getElementById("wallet").innerText = "₹ " + data.balance;
     document.getElementById("userId").innerText = "ID: " + user.id;
   }
 }
 
-    function checkStatus(openTime, closeTime){
-      if(!openTime || !closeTime) return false;
+function goWallet() {
+  window.location.href = "wallet.html";
+}
 
-      let now = new Date();
+loadWallet();
 
-      const [oh, om] = openTime.split(":");
-      const [ch, cm] = closeTime.split(":");
-
-      let open = new Date();
-      open.setHours(oh, om, 0);
-
-      let close = new Date();
-      close.setHours(ch, cm, 0);
-
-      if(close < open){
-        close.setDate(close.getDate() + 1);
-        if(now < open){
-          now.setDate(now.getDate() + 1);
-        }
-      }
-
-      return (now >= open && now <= close);
-    }
-
-    async function loadButtons(){
-
-      let { data } = await client
-      .from("Game result")
-      .select("name, number, open, close");
-
-      data.sort((a, b) => {
-        return checkStatus(b.open, b.close) - checkStatus(a.open, a.close);
-      });
-
-      let container = document.getElementById("container");
-      container.innerHTML = "";
-
-      data.forEach(item => {
-
-        let isOpen = checkStatus(item.open, item.close);
-
-        let btn = document.createElement("div");
-        btn.className = "btn";
-
-        btn.innerHTML = `
-          <div class="gameName">${item.name}</div>
-          <div class="gameNumber">${item.number || '**'}</div>
-          <div class="gameTime">${item.open} - ${item.close}</div>
-          <div class="status">
-            <img src="${isOpen 
-              ? 'https://cdn-icons-png.flaticon.com/512/190/190411.png' 
-              : 'https://cdn-icons-png.flaticon.com/512/463/463612.png'}">
-          </div>
-        `;
-
-        if(isOpen){
-          btn.onclick = () => {
-            localStorage.setItem("market", item.name);
-            window.location.href = "game.html";
-          };
-        } else {
-          btn.style.opacity = "0.6";
-        }
-
-        container.appendChild(btn);
-      });
-    }
-
-    function go(page){
-      window.location.href = page;
-    }
-
-    function shareApp(){
-      navigator.share({
-        title: "My App",
-        text: "Join now",
-        url: window.location.href
-      });
-    }
-
-    function goWallet(){
-      window.location.href = "wallet.html";
-    }
-
-    function logout(){
-      localStorage.removeItem("user");
-      window.location.href = "index.html";
-    }
-
-    loadWallet();
-    loadButtons();
-
-    setInterval(()=>{
-      loadButtons();
-      loadWallet();
-    },60000);
+setInterval(() => {
+  loadWallet();
+}, 60000);
   </script>
 
 </body>
