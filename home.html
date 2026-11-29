@@ -57,8 +57,8 @@
 
     .brandLogo {
       justify-self: center;
-      width: 66px;
-      height: 66px;
+      width: 76px;
+      height: 76px;
       padding: 4px;
       border: 3px solid #d6c04a;
       border-radius: 50%;
@@ -72,11 +72,11 @@
       box-shadow: 0 2px 7px #0002;
       font-weight: 800;
       line-height: 1;
+      text-align: center;
     }
 
     .brandLogo strong {
-      font-size: 10px;
-      text-align: center;
+      font-size: 12px;
     }
 
     .brandLogo small {
@@ -103,22 +103,22 @@
     #userId {
       display: block;
       width: fit-content;
-      margin: 8px 16px 0;
+      margin: 9px 16px 0;
       padding: 6px 11px;
       border-radius: 14px;
-      background: #eef7ef;
+      background: #e8f5eb;
       color: #087a31;
       font-size: 13px;
       font-weight: 700;
     }
 
-    /* Fallback menu, used if menu.js does not define openMenu() */
+    /* Fallback menu used if menu.js does not provide openMenu() */
     .menuPanel {
       display: none;
       position: fixed;
-      top: 84px;
+      top: 82px;
       left: 12px;
-      z-index: 40;
+      z-index: 50;
       width: 210px;
       padding: 9px;
       border-radius: 14px;
@@ -139,7 +139,7 @@
       background: white;
       color: #17683e;
       text-align: left;
-      font-size: 15px;
+      font-size: 16px;
       cursor: pointer;
     }
 
@@ -219,11 +219,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       background: radial-gradient(circle, #fffbd5 0 30%, #086b32 32% 68%, #f7e89a 70%);
       color: #ffdf45;
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       text-shadow: 1px 1px #222;
       box-shadow: 0 2px 8px #0002;
@@ -417,7 +416,7 @@
       .marketIcon {
         width: 58px;
         height: 58px;
-        font-size: 9px;
+        font-size: 10px;
       }
 
       .marketDetails {
@@ -429,50 +428,4 @@
       }
 
       .playStatus {
-        min-height: 52px;
-        font-size: 13px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <header class="topHeader">RK Bazar</header>
-
-  <div class="toolbar">
-    <button id="menuBtn" onclick="handleMenuClick()" aria-label="Open menu">☰</button>
-
-    <div class="brandLogo" aria-label="BALAJI-DASS">
-      <strong>BALAJI-DASS</strong>
-      <small>SATTA-KING</small>
-    </div>
-
-    <div id="wallet" onclick="goWallet()">₹ 0</div>
-  </div>
-
-  <div id="userId">ID: 0000</div>
-
-  <div id="menuPanel" class="menuPanel">
-    <button onclick="go('deposit.html')">Add Money</button>
-    <button onclick="go('withdraw.html')">Withdraw</button>
-    <button onclick="goWallet()">Wallet</button>
-    <button onclick="go('profile.html')">Profile</button>
-    <button onclick="logout()">Logout</button>
-  </div>
-
-  <div class="actionBar">
-    <div class="actionBtn add" onclick="go('deposit.html')">Add Money</div>
-    <div class="actionBtn withdraw" onclick="go('withdraw.html')">Withdraw</div>
-    <div class="actionBtn share" onclick="shareApp()">Share</div>
-  </div>
-
-  <div class="marketBar">
-    <span>▮ LIVE MARKETS</span>
-    <button class="refreshBtn" onclick="refreshMarkets()">⟳ Refresh</button>
-  </div>
-
-  <div class="container" id="container"></div>
-
-  <a class="whatsapp"
-     href="https://api.whatsapp.com/send?phone=919053
+        min-height
