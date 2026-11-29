@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +20,6 @@
       font-family: Arial, sans-serif;
     }
 
-    /* Green app title */
     .topHeader {
       height: 74px;
       padding: 0 22px;
@@ -34,7 +32,6 @@
       box-shadow: 0 2px 8px #0002;
     }
 
-    /* Menu, logo and wallet row */
     .toolbar {
       position: sticky;
       top: 0;
@@ -60,29 +57,32 @@
 
     .brandLogo {
       justify-self: center;
-      width: 66px;
-      height: 66px;
+      width: 76px;
+      height: 76px;
+      padding: 4px;
       border: 3px solid #d6c04a;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
       background: #fffde9;
       color: #087a31;
       box-shadow: 0 2px 7px #0002;
       font-weight: 800;
       line-height: 1;
+      text-align: center;
     }
 
     .brandLogo strong {
-      font-size: 23px;
+      font-size: 12px;
     }
 
     .brandLogo small {
       margin-top: 3px;
       color: #222;
-      font-size: 9px;
+      font-size: 8px;
     }
 
     #wallet {
@@ -99,11 +99,54 @@
       cursor: pointer;
     }
 
+    /* User ID is visible below the toolbar */
     #userId {
-      display: none;
+      display: block;
+      width: fit-content;
+      margin: 9px 16px 0;
+      padding: 6px 11px;
+      border-radius: 14px;
+      background: #e8f5eb;
+      color: #087a31;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    /* Actions */
+    /* Fallback menu used if menu.js does not provide openMenu() */
+    .menuPanel {
+      display: none;
+      position: fixed;
+      top: 82px;
+      left: 12px;
+      z-index: 50;
+      width: 210px;
+      padding: 9px;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 20px #0003;
+    }
+
+    .menuPanel.show {
+      display: block;
+    }
+
+    .menuPanel button {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 8px;
+      background: white;
+      color: #17683e;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .menuPanel button:hover {
+      background: #eef7ef;
+    }
+
     .actionBar {
       display: flex;
       gap: 10px;
@@ -126,7 +169,6 @@
     .withdraw { background: #e94e65; }
     .share { background: #477ee8; }
 
-    /* Market heading */
     .marketBar {
       margin: 12px 17px 15px;
       padding: 13px 15px;
@@ -148,7 +190,6 @@
       cursor: pointer;
     }
 
-    /* Market cards */
     .container {
       display: flex;
       flex-direction: column;
@@ -276,7 +317,6 @@
       background: linear-gradient(#ed7186, #d64761);
     }
 
-    /* Bottom navigation */
     #bottomNav {
       position: fixed;
       z-index: 20;
@@ -388,216 +428,4 @@
       }
 
       .playStatus {
-        min-height: 52px;
-        font-size: 13px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-
-  <header class="topHeader">RK Bazar</header>
-
-  <div class="toolbar">
-    <button id="menuBtn" onclick="openMenu()" aria-label="Open menu">☰</button>
-
-    <div class="brandLogo" aria-label="RK Bazar">
-      <strong>BALAJI-DASS</strong>
-      <small>SATTA-KING</small>
-    </div>
-
-    <div id="wallet" onclick="goWallet()">₹ 0</div>
-  </div>
-
-  <div id="userId">ID: 0000</div>
-
-  <div class="actionBar">
-    <div class="actionBtn add" onclick="go('deposit.html')">Add Money</div>
-    <div class="actionBtn withdraw" onclick="go('withdraw.html')">Withdraw</div>
-    <div class="actionBtn share" onclick="shareApp()">Share</div>
-  </div>
-
-  <div class="marketBar">
-    <span>▮ LIVE MARKETS</span>
-    <button class="refreshBtn" onclick="refreshMarkets()">⟳ Refresh</button>
-  </div>
-
-  <div class="container" id="container"></div>
-
-  <a class="whatsapp"
-     href="https://api.whatsapp.com/send?phone=919053922906"
-     target="_blank"
-     rel="noopener">💬</a>
-
-  <nav id="bottomNav">
-    <div class="navBtn active">
-      <span class="navIcon">⌂</span>
-      <span>Home</span>
-    </div>
-    <div class="navBtn" onclick="go('game.html')">
-      <span class="navIcon">▥</span>
-      <span>Game</span>
-    </div>
-    <div class="navBtn" onclick="goWallet()">
-      <span class="navIcon">▣</span>
-      <span>Wallet</span>
-    </div>
-    <div class="navBtn" onclick="go('profile.html')">
-      <span class="navIcon">●</span>
-      <span>Profile</span>
-    </div>
-  </nav>
-
-  <script src="menu.js"></script>
-
-  <script>
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    if (!user) {
-      window.location.href = "index.html";
-    }
-
-    const client = supabase.createClient(
-      "https://katbdbzoufiblnnsoxkk.supabase.co",
-      "sb_publishable_--fdpQMmSlUyt2ywjUErgQ_LXGvQH-a"
-    );
-
-    async function loadWallet() {
-      const { data } = await client
-        .from("login")
-        .select("balance")
-        .eq("id", user.id)
-        .single();
-
-      if (data) {
-        document.getElementById("wallet").innerText = "₹ " + data.balance;
-        document.getElementById("userId").innerText = "ID: " + user.id;
-      }
-    }
-
-    function checkStatus(openTime, closeTime) {
-      if (!openTime || !closeTime) return false;
-
-      let now = new Date();
-
-      const [oh, om] = openTime.split(":");
-      const [ch, cm] = closeTime.split(":");
-
-      let open = new Date();
-      open.setHours(oh, om, 0);
-
-      let close = new Date();
-      close.setHours(ch, cm, 0);
-
-      if (close < open) {
-        close.setDate(close.getDate() + 1);
-        if (now < open) {
-          now.setDate(now.getDate() + 1);
-        }
-      }
-
-      return now >= open && now <= close;
-    }
-
-    async function loadButtons() {
-      const { data, error } = await client
-        .from("Game result")
-        .select("name, number, open, close");
-
-      if (error || !data) {
-        return;
-      }
-
-      data.sort((a, b) => {
-        return checkStatus(b.open, b.close) - checkStatus(a.open, a.close);
-      });
-
-      const container = document.getElementById("container");
-      container.innerHTML = "";
-
-      data.forEach(item => {
-        const isOpen = checkStatus(item.open, item.close);
-
-        const btn = document.createElement("div");
-        btn.className = isOpen ? "btn" : "btn closed";
-
-        btn.innerHTML = `
-          <div class="marketIcon">${item.name || "MARKET"}</div>
-
-          <div class="marketDetails">
-            <div class="gameName">${item.name || "Market"}</div>
-            <div class="gameTime">◷ &nbsp;Close: ${item.close || "--:--"}</div>
-
-            <div class="numbers">
-              <div class="numberBox">
-                Today
-                <strong>${item.number || "**"}</strong>
-              </div>
-              <div class="numberBox yesterday">
-                Previous
-                <strong>--</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="playStatus">
-            <span class="playIcon">${isOpen ? "▶" : "◷"}</span>
-            <span>${isOpen ? "PLAY" : "CLOSED"}</span>
-          </div>
-        `;
-
-        if (isOpen) {
-          btn.onclick = () => {
-            localStorage.setItem("market", item.name);
-            window.location.href = "game.html";
-          };
-        }
-
-        container.appendChild(btn);
-      });
-    }
-
-    function refreshMarkets() {
-      loadButtons();
-      loadWallet();
-    }
-
-    function go(page) {
-      window.location.href = page;
-    }
-
-    function shareApp() {
-      if (navigator.share) {
-        navigator.share({
-          title: "My App",
-          text: "Join now",
-          url: window.location.href
-        });
-      } else {
-        navigator.clipboard.writeText(window.location.href);
-        alert("App link copied");
-      }
-    }
-
-    function goWallet() {
-      window.location.href = "wallet.html";
-    }
-
-    function logout() {
-      localStorage.removeItem("user");
-      window.location.href = "index.html";
-    }
-
-    loadWallet();
-    loadButtons();
-
-    setInterval(() => {
-      loadButtons();
-      loadWallet();
-    }, 60000);
-  </script>
-
-</body>
-</html>
-```
+        min-height
