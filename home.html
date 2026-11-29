@@ -1,1744 +1,539 @@
 <!DOCTYPE html>
-<html lang="hi">
-
+<html>
 <head>
+  <title>Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-<title>Home</title>
+    body {
+      margin: 0;
+      padding-bottom: 82px;
+      font-family: Arial, sans-serif;
+      color: #202820;
+      background: #f7faf7;
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    /* Top title bar */
+    .topHeader {
+      height: 74px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      background: #087a31;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #0002;
+    }
 
-<style>
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      height: 92px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      background: white;
+      box-shadow: 0 4px 12px #00000012;
+    }
 
-*{
-  box-sizing:border-box;
-}
+    .leftTools {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
 
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#fff8e1,#fff);
-  color:#222;
-  padding-bottom:80px;
-}
+    #menuBtn {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #075c31;
+      font-size: 32px;
+      line-height: 1;
+      cursor: pointer;
+    }
 
+    #userId {
+      padding: 4px 8px;
+      border-radius: 12px;
+      background: #eef7ef;
+      color: #087a31;
+      font-size: 11px;
+      font-weight: bold;
+    }
 
-/* ==============================
-   HEADER
-============================== */
+    .brandLogo {
+      width: 66px;
+      height: 66px;
+      justify-self: center;
+      border: 3px solid #d6c04a;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fffde9;
+      color: #087a31;
+      box-shadow: 0 2px 7px #0002;
+      font-weight: bold;
+      line-height: 1;
+    }
 
-.header{
-  background:linear-gradient(135deg,#d32f2f,#ff6f00);
-  color:white;
-  padding:14px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  box-shadow:0 3px 10px rgba(0,0,0,.2);
-}
+    .brandLogo strong {
+      font-size: 12px;
+    }
 
-.header-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
+    .brandLogo small {
+      margin-top: 4px;
+      color: #222;
+      font-size: 8px;
+    }
 
+    #wallet {
+      min-width: 105px;
+      padding: 13px 16px;
+      justify-self: end;
+      border-radius: 28px;
+      background: #0c9b50;
+      color: white;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      box-shadow: 0 5px 14px #0c9b5040;
+      cursor: pointer;
+    }
 
-/* ==============================
-   3 DOT MENU LEFT SIDE
-============================== */
+    /* Action buttons */
+    .actionBar {
+      display: flex;
+      gap: 10px;
+      padding: 15px 16px 10px;
+    }
 
-.menu-btn{
-  width:36px;
-  height:40px;
-  border:0;
-  background:transparent;
-  color:white;
-  font-size:30px;
-  font-weight:bold;
-  line-height:1;
-  padding:0;
-  margin:0 2px 0 0;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  -webkit-tap-highlight-color:transparent;
-}
+    .actionBtn {
+      flex: 1;
+      padding: 13px 7px;
+      border-radius: 15px;
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 8px #00000018;
+    }
 
-.menu-btn:active{
-  transform:scale(.90);
-}
+    .add {
+      background: #0c9b50;
+    }
 
+    .withdraw {
+      background: #e94e65;
+    }
 
-.logo{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  background:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:23px;
-}
+    .share {
+      background: #477ee8;
+    }
 
-.header-title{
-  font-size:19px;
-  font-weight:bold;
-}
+    /* Market cards */
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+      padding: 0 16px 20px;
+    }
 
-.header-id{
-  font-size:12px;
-  opacity:.9;
-  margin-top:3px;
-}
+    .btn {
+      min-height: 195px;
+      padding: 16px 14px;
+      border: 3px solid #168b4a;
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      grid-template-rows: auto auto auto;
+      align-items: center;
+      gap: 8px 12px;
+      background: linear-gradient(145deg, #fff 20%, #f2fbf4);
+      box-shadow: 0 5px 15px #168b4a20;
+      cursor: pointer;
+    }
 
-.header-right{
-  display:flex;
-  align-items:center;
-}
+    .gameName {
+      grid-column: 1;
+      grid-row: 1;
+      padding-left: 14px;
+      border-left: 3px solid #168b4a;
+      color: #202020;
+      font-size: 21px;
+      font-weight: bold;
+    }
 
-.wallet{
-  background:white;
-  color:#d32f2f;
-  padding:8px 12px;
-  border-radius:10px;
-  font-weight:bold;
-  font-size:14px;
-}
+    .gameNumber {
+      grid-column: 1;
+      grid-row: 2;
+      width: fit-content;
+      min-width: 90px;
+      margin-left: 14px;
+      padding: 7px 14px;
+      border: 2px solid #b7e0c8;
+      border-radius: 14px;
+      background: #e4f6eb;
+      color: #147344;
+      font-size: 22px;
+      font-weight: bold;
+    }
 
+    .gameNumber::before {
+      content: "आज  ";
+      font-size: 13px;
+    }
 
-/* ==============================
-   BANNER
-============================== */
+    .gameTime {
+      grid-column: 1;
+      grid-row: 3;
+      padding-left: 14px;
+      border-left: 3px solid #168b4a;
+      color: #777;
+      font-size: 14px;
+    }
 
-.banner{
-  margin:12px;
-  height:120px;
-  border-radius:12px;
-  overflow:hidden;
-  box-shadow:0 3px 10px rgba(0,0,0,.15);
-  background:white;
-}
+    .status {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.banner iframe{
-  width:100%;
-  height:100%;
-  border:0;
-}
+    .status img {
+      width: 138px;
+      height: 60px;
+      margin: 0;
+      border: 3px solid white;
+      border-radius: 35px;
+      object-fit: contain;
+      background: linear-gradient(#16aa59, #07843e);
+      box-shadow: 0 5px 12px #07843e35;
+    }
 
+    /* Closed game card */
+    .btn[style*="opacity"] {
+      border-color: #d34f69;
+      background: linear-gradient(145deg, #fff, #fff0f2);
+      cursor: default;
+    }
 
-/* ==============================
-   SLOGAN
-============================== */
+    .btn[style*="opacity"] .gameName,
+    .btn[style*="opacity"] .gameTime {
+      border-left-color: #d34f69;
+    }
 
-.slogan{
-  text-align:center;
-  font-size:15px;
-  font-weight:bold;
-  color:#d32f2f;
-  margin:12px 0;
-}
+    .btn[style*="opacity"] .status img {
+      background: linear-gradient(#ed7186, #d64761);
+      box-shadow: 0 5px 12px #d6476135;
+    }
 
+    /* WhatsApp button */
+    .whatsapp {
+      position: fixed;
+      right: 16px;
+      bottom: 94px;
+      z-index: 15;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #25d366;
+      color: white;
+      font-size: 26px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px #0003;
+    }
 
-/* ==============================
-   ACTIONS
-============================== */
+    /* Bottom navigation */
+    #bottomNav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      height: 78px;
+      padding: 5px 8px 7px;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: white;
+      box-shadow: 0 -4px 14px #0000000c;
+    }
 
-.actions{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  padding:0 12px;
-}
+    .navBtn {
+      width: 22%;
+      height: 62px;
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: transparent;
+      color: #525252;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
-.action-btn{
-  border:0;
-  padding:13px 8px;
-  border-radius:10px;
-  background:white;
-  box-shadow:0 3px 9px rgba(0,0,0,.12);
-  font-size:14px;
-  font-weight:bold;
-  color:#333;
-  cursor:pointer;
-}
+    .navBtn::before {
+      font-size: 22px;
+      line-height: 1;
+    }
 
-.action-btn:active{
-  transform:scale(.97);
-}
+    .navBtn:nth-child(1)::before {
+      content: "⌂";
+    }
 
+    .navBtn:nth-child(2)::before {
+      content: "▥";
+    }
 
-/* ==============================
-   GAMES
-============================== */
+    .navBtn:nth-child(3)::before {
+      content: "▣";
+    }
 
-.games-title{
-  padding:16px 12px 8px;
-  font-size:18px;
-  font-weight:bold;
-  color:#d32f2f;
-}
+    .navBtn:nth-child(4)::before {
+      content: "●";
+    }
 
-.games{
-  padding:0 12px;
-}
+    .navBtn.active {
+      background: #0c9b50;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 10px #0c9b5040;
+    }
 
-.game-card{
-  background:white;
-  margin-bottom:10px;
-  border-radius:13px;
-  padding:12px;
-  box-shadow:0 3px 10px rgba(0,0,0,.12);
-  cursor:pointer;
-  transition:.2s;
-}
+    @media (min-width: 700px) {
+      .container {
+        max-width: 850px;
+        margin: 10px auto 0;
+      }
 
-.game-card:active{
-  transform:scale(.98);
-}
+      .btn {
+        grid-template-columns: minmax(0, 1fr) 170px;
+      }
 
-.game-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
+      .actionBar {
+        max-width: 850px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+    }
 
-.game-name{
-  font-size:16px;
-  font-weight:bold;
-  color:#d32f2f;
-}
+    @media (max-width: 380px) {
+      .btn {
+        grid-template-columns: minmax(0, 1fr) 105px;
+        gap: 8px;
+        padding: 14px 9px;
+      }
 
-.game-time{
-  font-size:12px;
-  color:#555;
-}
+      .status img {
+        width: 100px;
+        height: 52px;
+      }
 
-.game-middle{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:10px;
-}
+      .gameName {
+        padding-left: 9px;
+        font-size: 18px;
+      }
 
-.result-box{
-  text-align:center;
-  min-width:70px;
-}
+      .gameTime {
+        padding-left: 9px;
+        font-size: 12px;
+      }
 
-.result-number{
-  font-size:22px;
-  font-weight:bold;
-}
+      .gameNumber {
+        margin-left: 9px;
+      }
 
-.result-label{
-  font-size:11px;
-  color:#777;
-  margin-top:2px;
-}
-
-.countdown{
-  padding:7px 12px;
-  border-radius:8px;
-  background:#e8f5e9;
-  color:#16802b;
-  font-size:14px;
-  font-weight:bold;
-}
-
-.countdown.closed{
-  background:#fff3cd;
-  color:#856404;
-}
-
-
-/* ==============================
-   BOTTOM NAV
-============================== */
-
-.bottom-nav{
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  height:65px;
-  background:white;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  box-shadow:0 -3px 12px rgba(0,0,0,.15);
-  z-index:100;
-}
-
-.nav-item{
-  text-align:center;
-  font-size:12px;
-  color:#555;
-  cursor:pointer;
-}
-
-.nav-icon{
-  font-size:21px;
-  display:block;
-  margin-bottom:3px;
-}
-
-
-/* ==============================
-   WHATSAPP
-============================== */
-
-.whatsapp{
-  position:fixed;
-  right:16px;
-  bottom:82px;
-  width:50px;
-  height:50px;
-  border-radius:50%;
-  background:#25d366;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:26px;
-  text-decoration:none;
-  box-shadow:0 4px 12px rgba(0,0,0,.25);
-  z-index:99;
-}
-
-</style>
-
+      #wallet {
+        min-width: 90px;
+        padding: 12px 10px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
+  <header class="topHeader">RK Bazar</header>
 
-<!-- =========================================
-     HEADER
-========================================= -->
-
-<div class="header">
-
-  <div class="header-left">
-
-    <!-- 3 DOT BUTTON -->
-    <!-- menu.js ka existing openMenu() chalega -->
-
-    <button
-      class="menu-btn"
-      id="menuBtn"
-      type="button"
-      aria-label="Menu"
-      onclick="openMenu()">
-
-      ⋮
-
-    </button>
-
-
-    <div class="logo">
-      🔥
+  <div class="toolbar">
+    <div class="leftTools">
+      <div id="menuBtn" onclick="openMenu()">☰</div>
+      <div id="userId">ID: 0000</div>
     </div>
 
-
-    <div>
-
-      <div class="header-title">
-        BALAJI-DAS
-      </div>
-
-      <div
-        class="header-id"
-        id="userId">
-
-        ID: --
-
-      </div>
-
+    <div class="brandLogo">
+      <strong>BALAJI-DASS</strong>
+      <small>SATTA-KING</small>
     </div>
 
+    <!-- CLICKABLE WALLET -->
+    <div id="wallet" onclick="goWallet()">₹ 0</div>
   </div>
 
-
-  <div class="header-right">
-
-    <div class="wallet">
-
-      ₹<span id="walletBalance">0</span>
-
-    </div>
-
+  <div class="actionBar">
+    <div class="actionBtn add" onclick="go('deposit.html')">Add Money</div>
+    <div class="actionBtn withdraw" onclick="go('withdraw.html')">Withdraw</div>
+    <div class="actionBtn share" onclick="shareApp()">Share</div>
   </div>
 
-</div>
+  <div class="container" id="container"></div>
 
+  <a class="whatsapp"
+     href="https://api.whatsapp.com/send?phone=919053922906"
+     target="_blank">💬</a>
 
-<!-- =========================================
-     BANNER
-========================================= -->
-
-<div class="banner">
-
-  <iframe
-    src="frem.html">
-  </iframe>
-
-</div>
-
-
-<!-- =========================================
-     SLOGAN
-========================================= -->
-
-<div class="slogan">
-
-  जय श्री बालाजी महाराज 🙏
-
-</div>
-
-
-<!-- =========================================
-     ACTIONS
-========================================= -->
-
-<div class="actions">
-
-  <button
-    class="action-btn"
-    onclick="goDeposit()">
-
-    💰 Deposit
-
-  </button>
-
-
-  <button
-    class="action-btn"
-    onclick="goWithdraw()">
-
-    💸 Withdraw
-
-  </button>
-
-
-  <button
-    class="action-btn"
-    onclick="goHistory()">
-
-    📜 History
-
-  </button>
-
-
-  <button
-    class="action-btn"
-    onclick="goProfile()">
-
-    👤 Profile
-
-  </button>
-
-</div>
-
-
-<!-- =========================================
-     GAMES TITLE
-========================================= -->
-
-<div class="games-title">
-
-  🎮 Games
-
-</div>
-
-
-<!-- =========================================
-     GAMES
-========================================= -->
-
-<div
-  class="games"
-  id="games">
-
-  <div style="
-    text-align:center;
-    padding:20px;
-    color:#777;
-  ">
-
-    Loading...
-
+  <!-- Bottom navigation -->
+  <div id="bottomNav">
+    <div class="navBtn active">Home</div>
+    <div class="navBtn">Game</div>
+    <div class="navBtn" onclick="goWallet()">Wallet</div>
+    <div class="navBtn">Profile</div>
   </div>
 
-</div>
+  <script src="menu.js"></script>
 
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
 
-<!-- =========================================
-     WHATSAPP
-========================================= -->
+    if (!user) {
+      window.location.href = "index.html";
+    }
 
-<a
-  class="whatsapp"
-  href="https://wa.me/919053922906"
-  target="_blank">
-
-  ☎
-
-</a>
-
-
-<!-- =========================================
-     BOTTOM NAV
-========================================= -->
-
-<div class="bottom-nav">
-
-  <div
-    class="nav-item"
-    onclick="goHome()">
-
-    <span class="nav-icon">
-      🏠
-    </span>
-
-    Home
-
-  </div>
-
-
-  <div
-    class="nav-item"
-    onclick="goDeposit()">
-
-    <span class="nav-icon">
-      💰
-    </span>
-
-    Deposit
-
-  </div>
-
-
-  <div
-    class="nav-item"
-    onclick="goHistory()">
-
-    <span class="nav-icon">
-      📜
-    </span>
-
-    History
-
-  </div>
-
-
-  <div
-    class="nav-item"
-    onclick="goProfile()">
-
-    <span class="nav-icon">
-      👤
-    </span>
-
-    Profile
-
-  </div>
-
-</div>
-
-
-<script>
-
-/* =====================================================
-   SUPABASE
-===================================================== */
-
-const client =
-  supabase.createClient(
-
-    "https://glhomrlwnwhevunfubog.supabase.co",
-
-    "sb_publishable_VihOz3hSXZzUiI9eANDL0A_EtaD-KIB"
-
-  );
-
-
-/* =====================================================
-   USER
-===================================================== */
-
-const user =
-  JSON.parse(
-    localStorage.getItem("user")
-  );
-
-
-if(!user){
-
-  window.location.href =
-    "index.html";
-
-}
-
-
-document.getElementById(
-  "userId"
-).innerText =
-  "ID: " +
-  (user?.id || "--");
-
-
-/* =====================================================
-   WALLET
-===================================================== */
-
-async function loadWallet(){
-
-  if(!user) return;
-
-
-  const {
-    data,
-    error
-  } = await client
-
-    .from("login")
-
-    .select("balance")
-
-    .eq("id",user.id)
-
-    .single();
-
-
-  if(error){
-
-    console.log(
-      "Wallet error:",
-      error
+    const client = supabase.createClient(
+      "https://katbdbzoufiblnnsoxkk.supabase.co",
+      "sb_publishable_--fdpQMmSlUyt2ywjUErgQ_LXGvQH-a"
     );
 
-    return;
-
-  }
-
-
-  document.getElementById(
-    "walletBalance"
-  ).innerText =
-    Number(
-      data?.balance || 0
-    ).toFixed(2);
-
-}
-
-
-/* =====================================================
-   TIME FORMAT
-===================================================== */
-
-function formatTimeAMPM(time){
-
-  if(!time) return "--";
-
-
-  const parts =
-    String(time).split(":");
-
-
-  let hour =
-    Number(parts[0] || 0);
-
-
-  const minute =
-    Number(parts[1] || 0);
-
-
-  const ampm =
-    hour >= 12
-      ? "PM"
-      : "AM";
-
-
-  hour =
-    hour % 12 || 12;
-
-
-  return (
-
-    String(hour).padStart(2,"0")
-
-    + ":" +
-
-    String(minute).padStart(2,"0")
-
-    + " " +
-
-    ampm
-
-  );
-
-}
-
-
-/* =====================================================
-   GAME DAY
-===================================================== */
-
-function getGameDay(){
-
-  const now =
-    new Date();
-
-
-  if(
-    now.getHours() < 7
-  ){
-
-    now.setDate(
-      now.getDate() - 1
-    );
-
-  }
-
-
-  const year =
-    now.getFullYear();
-
-
-  const month =
-    String(
-      now.getMonth() + 1
-    ).padStart(2,"0");
-
-
-  const day =
-    String(
-      now.getDate()
-    ).padStart(2,"0");
-
-
-  return (
-
-    year +
-    "-" +
-    month +
-    "-" +
-    day
-
-  );
-
-}
-
-
-/* =====================================================
-   LOCAL STORAGE KEY
-===================================================== */
-
-function getLocalResultKey(
-  marketName
-){
-
-  return (
-    "kalResult_" +
-    marketName
-  );
-
-}
-
-
-/* =====================================================
-   SAVE TODAY RESULT AS KAL
-===================================================== */
-
-function saveTodayAsKal(
-  marketName,
-  todayNumber
-){
-
-  if(!marketName) return;
-
-
-  if(
-    !todayNumber ||
-    todayNumber === "**"
-  ){
-
-    return;
-
-  }
-
-
-  const key =
-    getLocalResultKey(
-      marketName
-    );
-
-
-  const gameDay =
-    getGameDay();
-
-
-  const savedData = {
-
-    result:
-      todayNumber,
-
-    gameDay:
-      gameDay
-
-  };
-
-
-  localStorage.setItem(
-
-    key,
-
-    JSON.stringify(
-      savedData
-    )
-
-  );
-
-}
-
-
-/* =====================================================
-   GET KAL RESULT
-===================================================== */
-
-function getKalResult(
-  marketName
-){
-
-  if(!marketName){
-
-    return "**";
-
-  }
-
-
-  const key =
-    getLocalResultKey(
-      marketName
-    );
-
-
-  const saved =
-    localStorage.getItem(
-      key
-    );
-
-
-  if(!saved){
-
-    return "**";
-
-  }
-
-
-  try{
-
-    const data =
-      JSON.parse(
-        saved
-      );
-
-
-    return (
-      data.result ||
-      "**"
-    );
-
-  }
-
-  catch(error){
-
-    return "**";
-
-  }
-
-}
-
-
-/* =====================================================
-   PREPARE TODAY / KAL
-===================================================== */
-
-function prepareLocalResults(
-  games
-){
-
-  if(!games ||
-     !games.length){
-
-    return;
-
-  }
-
-
-  const currentGameDay =
-    getGameDay();
-
-
-  games.forEach(
-
-    item => {
-
-      if(!item.name){
-
-        return;
-
+    async function loadWallet() {
+      const { data } = await client
+        .from("login")
+        .select("balance")
+        .eq("id", user.id)
+        .single();
+
+      if (data) {
+        document.getElementById("wallet").innerText = "₹ " + data.balance;
+        document.getElementById("userId").innerText = "ID: " + user.id;
+      }
+    }
+
+    function checkStatus(openTime, closeTime) {
+      if (!openTime || !closeTime) return false;
+
+      let now = new Date();
+
+      const [oh, om] = openTime.split(":");
+      const [ch, cm] = closeTime.split(":");
+
+      let open = new Date();
+      open.setHours(oh, om, 0);
+
+      let close = new Date();
+      close.setHours(ch, cm, 0);
+
+      if (close < open) {
+        close.setDate(close.getDate() + 1);
+        if (now < open) {
+          now.setDate(now.getDate() + 1);
+        }
       }
 
+      return (now >= open && now <= close);
+    }
 
-      const todayNumber =
-        item.number;
+    async function loadButtons() {
+      let { data } = await client
+        .from("Game result")
+        .select("name, number, open, close");
 
+      data.sort((a, b) => {
+        return checkStatus(b.open, b.close) - checkStatus(a.open, a.close);
+      });
 
-      if(
-        todayNumber &&
-        todayNumber !== "**"
-      ){
+      let container = document.getElementById("container");
+      container.innerHTML = "";
 
-        const key =
-          getLocalResultKey(
-            item.name
-          );
+      data.forEach(item => {
+        let isOpen = checkStatus(item.open, item.close);
 
+        let btn = document.createElement("div");
+        btn.className = "btn";
 
-        const old =
-          localStorage.getItem(
-            key
-          );
+        btn.innerHTML = `
+          <div class="gameName">${item.name}</div>
+          <div class="gameNumber">${item.number || '**'}</div>
+          <div class="gameTime">${item.open} - ${item.close}</div>
+          <div class="status">
+            <img src="${isOpen
+              ? 'https://cdn-icons-png.flaticon.com/512/190/190411.png'
+              : 'https://cdn-icons-png.flaticon.com/512/463/463612.png'}">
+          </div>
+        `;
 
-
-        if(old){
-
-          try{
-
-            const oldData =
-              JSON.parse(old);
-
-
-            if(
-              oldData.gameDay !==
-              currentGameDay
-            ){
-
-              saveTodayAsKal(
-
-                item.name,
-
-                item.number
-
-              );
-
-            }
-
-          }
-
-          catch(e){
-
-            saveTodayAsKal(
-
-              item.name,
-
-              item.number
-
-            );
-
-          }
-
+        if (isOpen) {
+          btn.onclick = () => {
+            localStorage.setItem("market", item.name);
+            window.location.href = "game.html";
+          };
+        } else {
+          btn.style.opacity = "0.6";
         }
 
-        else{
-
-          saveTodayAsKal(
-
-            item.name,
-
-            item.number
-
-          );
-
-        }
-
-      }
-
+        container.appendChild(btn);
+      });
     }
 
-  );
-
-}
-
-
-/* =====================================================
-   CLOSE DATE
-===================================================== */
-
-function getCloseDate(
-  closeTime
-){
-
-  if(!closeTime){
-
-    return null;
-
-  }
-
-
-  const parts =
-    String(closeTime)
-      .split(":");
-
-
-  let hour =
-    Number(parts[0] || 0);
-
-
-  let minute =
-    Number(parts[1] || 0);
-
-
-  let second =
-    Number(parts[2] || 0);
-
-
-  const gameDay =
-    getGameDay();
-
-
-  const [
-    year,
-    month,
-    day
-  ] =
-    gameDay
-      .split("-")
-      .map(Number);
-
-
-  const close =
-    new Date(
-
-      year,
-
-      month - 1,
-
-      day,
-
-      hour,
-
-      minute,
-
-      second,
-
-      0
-
-    );
-
-
-  if(
-    hour < 7
-  ){
-
-    close.setDate(
-      close.getDate() + 1
-    );
-
-  }
-
-
-  return close;
-
-}
-
-
-/* =====================================================
-   REMAINING TIME
-===================================================== */
-
-function getRemainingTime(
-  closeTime
-){
-
-  const close =
-    getCloseDate(
-      closeTime
-    );
-
-
-  if(!close){
-
-    return {
-
-      closed:true,
-
-      text:"बंद",
-
-      seconds:0
-
-    };
-
-  }
-
-
-  const now =
-    new Date();
-
-
-  const diff =
-    Math.floor(
-
-      (
-        close.getTime() -
-        now.getTime()
-      ) / 1000
-
-    );
-
-
-  if(diff <= 0){
-
-    return {
-
-      closed:true,
-
-      text:"बंद",
-
-      seconds:0
-
-    };
-
-  }
-
-
-  let remaining =
-    diff;
-
-
-  const hours =
-    Math.floor(
-      remaining / 3600
-    );
-
-
-  remaining %=
-    3600;
-
-
-  const minutes =
-    Math.floor(
-      remaining / 60
-    );
-
-
-  const seconds =
-    remaining % 60;
-
-
-  const text =
-
-    String(hours)
-      .padStart(2,"0")
-
-    + ":" +
-
-    String(minutes)
-      .padStart(2,"0")
-
-    + ":" +
-
-    String(seconds)
-      .padStart(2,"0");
-
-
-  return {
-
-    closed:false,
-
-    text:text,
-
-    seconds:diff
-
-  };
-
-}
-
-
-/* =====================================================
-   LOAD GAMES
-===================================================== */
-
-async function loadButtons(){
-
-  const gamesBox =
-    document.getElementById(
-      "games"
-    );
-
-
-  const {
-    data,
-    error
-  } = await client
-
-    .from("Game result")
-
-   .select(
-  "name, number, open, close, kal"
-);
-
-
-  if(error){
-
-    console.log(
-      "Game error:",
-      error
-    );
-
-
-    gamesBox.innerHTML = `
-
-      <div style="
-        text-align:center;
-        padding:20px;
-        color:red;
-      ">
-
-        Games load नहीं हो पाई।
-
-      </div>
-
-    `;
-
-    return;
-
-  }
-
-
-  if(
-    !data ||
-    !data.length
-  ){
-
-    gamesBox.innerHTML = `
-
-      <div style="
-        text-align:center;
-        padding:20px;
-        color:#777;
-      ">
-
-        कोई game उपलब्ध नहीं है।
-
-      </div>
-
-    `;
-
-    return;
-
-  }
-
-
-  prepareLocalResults(
-    data
-  );
-
-
-  const games =
-    [...data];
-
-
-  games.sort(
-
-    (a,b) => {
-
-      const aTime =
-        getRemainingTime(
-          a.close
-        );
-
-
-      const bTime =
-        getRemainingTime(
-          b.close
-        );
-
-
-      if(
-        aTime.closed &&
-        !bTime.closed
-      ){
-
-        return 1;
-
-      }
-
-
-      if(
-        !aTime.closed &&
-        bTime.closed
-      ){
-
-        return -1;
-
-      }
-
-
-      if(
-        !aTime.closed &&
-        !bTime.closed
-      ){
-
-        return (
-          aTime.seconds -
-          bTime.seconds
-        );
-
-      }
-
-
-      return 0;
-
+    function go(page) {
+      window.location.href = page;
     }
 
-  );
-
-
-  gamesBox.innerHTML =
-    "";
-
-
-  games.forEach(
-
-    item => {
-
-      const timeInfo =
-        getRemainingTime(
-          item.close
-        );
-
-
-      const card =
-        document.createElement(
-          "div"
-        );
-
-
-      card.className =
-        "game-card";
-
-
-      card.setAttribute(
-        "data-close",
-        item.close || ""
-      );
-
-
-      if(
-        timeInfo.closed
-      ){
-
-        card.style.opacity =
-          "0.70";
-
-      }
-
-
-      const active =
-        !timeInfo.closed;
-
-
-      const todayResult =
-        item.number ||
-        "**";
-
-
-     const kalResult =
-  item.kal || "**";
-
-
-      card.innerHTML = `
-
-        <div class="game-top">
-
-          <div class="game-name">
-
-            ${active ? "🔥 " : ""}
-
-            ${item.name || "--"}
-
-          </div>
-
-
-          <div class="game-time">
-
-            OPEN:
-            ${formatTimeAMPM(item.open)}
-
-            &nbsp; | &nbsp;
-
-            CLOSE:
-            ${formatTimeAMPM(item.close)}
-
-          </div>
-
-        </div>
-
-
-        <div class="game-middle">
-
-          <div class="result-box">
-
-            <div class="result-number">
-
-              ${kalResult}
-
-            </div>
-
-            <div class="result-label">
-
-              कल
-
-            </div>
-
-          </div>
-
-
-          <div
-            class="countdown ${
-              timeInfo.closed
-                ? "closed"
-                : ""
-            }">
-
-            ${timeInfo.text}
-
-          </div>
-
-
-          <div class="result-box">
-
-            <div class="result-number">
-
-              ${todayResult}
-
-            </div>
-
-            <div class="result-label">
-
-              आज
-
-            </div>
-
-          </div>
-
-        </div>
-
-      `;
-
-
-      if(active){
-
-        card.onclick = () => {
-
-          localStorage.setItem(
-
-            "market",
-
-            item.name
-
-          );
-
-
-          window.location.href =
-            "game.html";
-
-        };
-
-      }
-
-
-      gamesBox.appendChild(
-        card
-      );
-
+    function shareApp() {
+      navigator.share({
+        title: "My App",
+        text: "Join now",
+        url: window.location.href
+      });
     }
 
-  );
-
-}
-
-
-/* =====================================================
-   COUNTDOWN UPDATE
-===================================================== */
-
-function updateCountdowns(){
-
-  const cards =
-    document.querySelectorAll(
-      ".game-card"
-    );
-
-
-  let becameClosed =
-    false;
-
-
-  cards.forEach(
-
-    card => {
-
-      const closeTime =
-        card.getAttribute(
-          "data-close"
-        );
-
-
-      if(!closeTime){
-
-        return;
-
-      }
-
-
-      const timeInfo =
-        getRemainingTime(
-          closeTime
-        );
-
-
-      const countdown =
-        card.querySelector(
-          ".countdown"
-        );
-
-
-      if(!countdown){
-
-        return;
-
-      }
-
-
-      if(
-        !timeInfo.closed
-      ){
-
-        countdown.innerText =
-          timeInfo.text;
-
-
-        countdown.classList.remove(
-          "closed"
-        );
-
-
-        card.style.opacity =
-          "1";
-
-      }
-
-
-      else{
-
-        if(
-          !countdown.classList.contains(
-            "closed"
-          )
-        ){
-
-          becameClosed =
-            true;
-
-        }
-
-
-        countdown.innerText =
-          "बंद";
-
-
-        countdown.classList.add(
-          "closed"
-        );
-
-
-        card.style.opacity =
-          "0.70";
-
-
-        card.onclick =
-          null;
-
-      }
-
+    function goWallet() {
+      window.location.href = "wallet.html";
     }
 
-  );
-
-
-  if(becameClosed){
-
-    loadButtons();
-
-  }
-
-
-  const now =
-    new Date();
-
-
-  if(
-    now.getHours() === 7 &&
-    now.getMinutes() === 0 &&
-    now.getSeconds() < 2
-  ){
-
-    loadButtons();
-
-  }
-
-}
-
-
-/* =====================================================
-   CHECK 7 AM GAME DAY
-===================================================== */
-
-let lastGameDay =
-  getGameDay();
-
-
-function checkGameDay(){
-
-  const currentGameDay =
-    getGameDay();
-
-
-  if(
-    currentGameDay !==
-    lastGameDay
-  ){
-
-    lastGameDay =
-      currentGameDay;
-
-
-    loadButtons();
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
 
     loadWallet();
-
-  }
-
-}
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-function goHome(){
-
-  window.location.href =
-    "home.html";
-
-}
-
-
-function goDeposit(){
-
-  window.location.href =
-    "deposit.html";
-
-}
-
-
-function goWithdraw(){
-
-  window.location.href =
-    "withdraw.html";
-
-}
-
-
-function goHistory(){
-
-  window.location.href =
-    "userhistory.html";
-
-}
-
-
-function goProfile(){
-
-  window.location.href =
-    "profile.html";
-
-}
-
-
-/* =====================================================
-   START
-===================================================== */
-
-loadWallet();
-
-loadButtons();
-
-
-setInterval(
-
-  updateCountdowns,
-
-  1000
-
-);
-
-
-setInterval(
-
-  checkGameDay,
-
-  1000
-
-);
-
-
-setInterval(
-
-  () => {
-
     loadButtons();
 
-    loadWallet();
-
-  },
-
-  60000
-
-);
-
-</script>
-
-
-<!-- =========================================
-     REAL MENU.JS
-     
-     YAHI AAPKA EXISTING MENU LOAD KAREGA.
-     ISME KOI MENU OPTION YAHAN SE ADD NAHI HOGA.
-========================================= -->
-
-<script src="menu.js"></script>
-
+    setInterval(() => {
+      loadButtons();
+      loadWallet();
+    }, 60000);
+  </script>
 
 </body>
-
 </html>
