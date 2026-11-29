@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
+  <title>Home</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RK Bazar</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -14,163 +13,144 @@
 
     body {
       margin: 0;
-      padding: 0 0 90px;
+      padding-bottom: 82px;
+      font-family: Arial, sans-serif;
       background: #f7faf7;
       color: #202820;
-      font-family: Arial, sans-serif;
     }
 
+    /* Top title bar */
     .topHeader {
-      height: 74px;
-      padding: 0 22px;
+      height: 70px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       background: #087a31;
       color: white;
-      font-size: 27px;
-      font-weight: 700;
+      font-size: 25px;
+      font-weight: bold;
       box-shadow: 0 2px 8px #0002;
     }
 
+    /* Toolbar, ID and wallet */
     .toolbar {
       position: sticky;
       top: 0;
       z-index: 10;
-      height: 92px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      align-items: center;
+      height: 88px;
       background: white;
       box-shadow: 0 4px 12px #00000012;
     }
 
     #menuBtn {
-      justify-self: start;
-      border: 0;
-      background: transparent;
+      position: absolute;
+      top: 23px;
+      left: 16px;
       color: #075c31;
-      font-size: 34px;
+      font-size: 31px;
       line-height: 1;
       cursor: pointer;
+      z-index: 12;
+    }
+
+    #userId {
+      position: absolute;
+      top: 20px;
+      left: 58px;
+      z-index: 12;
+      max-width: 110px;
+      overflow: hidden;
+      padding: 7px 10px;
+      border-radius: 18px;
+      background: #087a31;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .brandLogo {
-      justify-self: center;
-      width: 66px;
-      height: 66px;
-      padding: 4px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 68px;
+      height: 68px;
+      transform: translateX(-50%);
       border: 3px solid #d6c04a;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
-      justify-content: center;
       align-items: center;
-      overflow: hidden;
+      justify-content: center;
       background: #fffde9;
       color: #087a31;
       box-shadow: 0 2px 7px #0002;
-      font-weight: 800;
+      text-align: center;
       line-height: 1;
     }
 
     .brandLogo strong {
-      font-size: 10px;
-      text-align: center;
+      font-size: 11px;
     }
 
     .brandLogo small {
-      margin-top: 3px;
+      margin-top: 4px;
       color: #222;
       font-size: 8px;
+      font-weight: bold;
     }
 
     #wallet {
-      justify-self: end;
-      min-width: 112px;
-      padding: 13px 18px;
+      position: absolute;
+      top: 17px;
+      right: 15px;
+      z-index: 12;
+      min-width: 96px;
+      padding: 13px 12px;
       border-radius: 28px;
       background: #0c9b50;
       color: white;
       text-align: center;
       font-size: 18px;
-      font-weight: 700;
+      font-weight: bold;
       box-shadow: 0 5px 14px #0c9b5040;
       cursor: pointer;
     }
 
-    /* User ID is visible below the toolbar */
-    #userId {
-      display: block;
-      width: fit-content;
-      margin: 8px 16px 0;
-      padding: 6px 11px;
-      border-radius: 14px;
-      background: #eef7ef;
-      color: #087a31;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    /* Fallback menu, used if menu.js does not define openMenu() */
-    .menuPanel {
-      display: none;
-      position: fixed;
-      top: 84px;
-      left: 12px;
-      z-index: 40;
-      width: 210px;
-      padding: 9px;
-      border-radius: 14px;
-      background: white;
-      box-shadow: 0 5px 20px #0003;
-    }
-
-    .menuPanel.show {
-      display: block;
-    }
-
-    .menuPanel button {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 8px;
-      background: white;
-      color: #17683e;
-      text-align: left;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .menuPanel button:hover {
-      background: #eef7ef;
-    }
-
+    /* Action buttons */
     .actionBar {
       display: flex;
       gap: 10px;
-      padding: 15px 16px 10px;
+      padding: 15px 16px 12px;
     }
 
     .actionBtn {
       flex: 1;
       padding: 13px 7px;
-      border-radius: 15px;
+      border-radius: 16px;
       color: white;
       text-align: center;
-      font-size: 14px;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
       box-shadow: 0 3px 8px #00000018;
     }
 
-    .add { background: #0c9b50; }
-    .withdraw { background: #e94e65; }
-    .share { background: #477ee8; }
+    .add {
+      background: #0c9b50;
+    }
 
-    .marketBar {
-      margin: 12px 17px 15px;
+    .withdraw {
+      background: #e94e65;
+    }
+
+    .share {
+      background: #477ee8;
+    }
+
+    /* Live markets heading */
+    .marketHeading {
+      margin: 6px 16px 14px;
       padding: 13px 15px;
       border-radius: 14px;
       display: flex;
@@ -178,18 +158,11 @@
       justify-content: space-between;
       background: #eef7ef;
       color: #17683e;
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: bold;
     }
 
-    .refreshBtn {
-      border: 0;
-      background: transparent;
-      color: #17683e;
-      font: inherit;
-      cursor: pointer;
-    }
-
+    /* Market cards */
     .container {
       display: flex;
       flex-direction: column;
@@ -198,179 +171,91 @@
     }
 
     .btn {
-      min-height: 205px;
-      padding: 18px 14px;
+      min-height: 190px;
+      padding: 17px 14px;
       border: 3px solid #168b4a;
       border-radius: 28px;
       display: grid;
-      grid-template-columns: 86px minmax(0, 1fr) 150px;
+      grid-template-columns: minmax(0, 1fr) 130px;
+      grid-template-rows: auto auto auto;
       align-items: center;
-      gap: 12px;
+      gap: 8px 10px;
       background: linear-gradient(145deg, #fff 20%, #f2fbf4);
       box-shadow: 0 5px 15px #168b4a20;
-      cursor: pointer;
-    }
-
-    .marketIcon {
-      width: 76px;
-      height: 76px;
-      border: 4px solid #15964b;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: radial-gradient(circle, #fffbd5 0 30%, #086b32 32% 68%, #f7e89a 70%);
-      color: #ffdf45;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      text-shadow: 1px 1px #222;
-      box-shadow: 0 2px 8px #0002;
-    }
-
-    .marketDetails {
-      min-height: 135px;
-      padding-left: 14px;
-      border-left: 3px solid #168b4a;
+      text-align: left;
     }
 
     .gameName {
-      margin: 2px 0 8px;
+      grid-column: 1;
+      grid-row: 1;
+      padding: 3px 0 3px 13px;
+      border-left: 3px solid #168b4a;
       color: #202020;
       font-size: 21px;
-      font-weight: 800;
+      font-weight: bold;
+    }
+
+    .gameNumber {
+      grid-column: 1;
+      grid-row: 2;
+      width: fit-content;
+      min-width: 84px;
+      margin-left: 13px;
+      padding: 7px 13px;
+      border: 2px solid #b7e0c8;
+      border-radius: 14px;
+      background: #e4f6eb;
+      color: #147344;
+      font-size: 22px;
+      font-weight: bold;
     }
 
     .gameTime {
-      margin-bottom: 11px;
+      grid-column: 1;
+      grid-row: 3;
+      padding: 3px 0 3px 13px;
+      border-left: 3px solid #168b4a;
       color: #777;
-      font-size: 15px;
-    }
-
-    .numbers {
-      display: flex;
-      gap: 9px;
-    }
-
-    .numberBox {
-      min-width: 68px;
-      padding: 6px 8px;
-      border: 2px solid #b7e0c8;
-      border-radius: 15px;
-      background: #e4f6eb;
-      color: #147344;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .numberBox strong {
-      display: block;
-      margin-top: 2px;
-      font-size: 20px;
-    }
-
-    .numberBox.yesterday {
-      border-color: #c5d8f2;
-      background: #e9f0fc;
-      color: #27518c;
-    }
-
-    .playStatus {
-      min-height: 61px;
-      padding: 10px 9px;
-      border: 3px solid white;
-      border-radius: 35px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(#16aa59, #07843e);
-      color: white;
-      font-size: 16px;
-      box-shadow: 0 5px 12px #07843e35;
-    }
-
-    .playIcon {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #e4fff0;
-      color: #15914a;
       font-size: 14px;
     }
 
-    .btn.closed {
-      border-color: #d34f69;
-      background: linear-gradient(145deg, #fff, #fff0f2);
-      cursor: default;
+    .status {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .btn.closed .marketDetails {
+    .status img {
+      width: 120px;
+      height: 58px;
+      margin-top: 0;
+      padding: 8px;
+      border: 3px solid white;
+      border-radius: 35px;
+      object-fit: contain;
+      background: linear-gradient(#16aa59, #07843e);
+      box-shadow: 0 5px 12px #07843e35;
+    }
+
+    /* Closed market card */
+    .btn[style*="opacity"] {
+      border-color: #d34f69;
+      background: linear-gradient(145deg, #fff, #fff0f2);
+    }
+
+    .btn[style*="opacity"] .gameName,
+    .btn[style*="opacity"] .gameTime {
       border-left-color: #d34f69;
     }
 
-    .btn.closed .playStatus {
+    .btn[style*="opacity"] .status img {
       background: linear-gradient(#ed7186, #d64761);
+      box-shadow: 0 5px 12px #d6476135;
     }
 
-    #bottomNav {
-      position: fixed;
-      z-index: 20;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 78px;
-      padding: 5px 8px 7px;
-      border-top: 1px solid #e5e5e5;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      background: white;
-      box-shadow: 0 -4px 14px #0000000c;
-    }
-
-    .navBtn {
-      flex: 1;
-      height: 62px;
-      border-radius: 15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: #525252;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .navIcon {
-      font-size: 22px;
-      line-height: 1;
-    }
-
-    .navBtn.active {
-      color: #087a31;
-      font-weight: 700;
-    }
-
-    .navBtn.active .navIcon {
-      width: 44px;
-      height: 44px;
-      margin-top: -22px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0c9b50;
-      color: white;
-      box-shadow: 0 4px 10px #0c9b5040;
-    }
-
+    /* WhatsApp button */
     .whatsapp {
       position: fixed;
       right: 16px;
@@ -389,48 +274,105 @@
       box-shadow: 0 4px 10px #0003;
     }
 
+    /* Bottom navigation */
+    #bottomNav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 20;
+      width: 100%;
+      height: 72px;
+      padding: 5px 8px;
+      border-top: 1px solid #e5e5e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: white;
+      box-shadow: 0 -4px 14px #0000000c;
+    }
+
+    .navBtn {
+      width: 22%;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f3f1;
+      color: #525252;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .navBtn.active {
+      background: #0c9b50;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 10px #0c9b5040;
+    }
+
     @media (min-width: 700px) {
       .container {
-        max-width: 850px;
-        margin: auto;
-      }
-
-      .btn {
-        grid-template-columns: 100px minmax(0, 1fr) 170px;
-      }
-
-      .actionBar,
-      .marketBar {
         max-width: 850px;
         margin-right: auto;
         margin-left: auto;
       }
+
+      .actionBar,
+      .marketHeading {
+        max-width: 850px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .btn {
+        grid-template-columns: minmax(0, 1fr) 150px;
+      }
+
+      .status img {
+        width: 140px;
+      }
     }
 
     @media (max-width: 380px) {
+      #userId {
+        left: 53px;
+        max-width: 92px;
+        padding: 7px 7px;
+        font-size: 11px;
+      }
+
+      #wallet {
+        right: 10px;
+        min-width: 82px;
+        padding: 12px 8px;
+        font-size: 16px;
+      }
+
       .btn {
-        grid-template-columns: 62px minmax(0, 1fr) 105px;
+        grid-template-columns: minmax(0, 1fr) 100px;
         gap: 8px;
         padding: 14px 9px;
       }
 
-      .marketIcon {
-        width: 58px;
-        height: 58px;
-        font-size: 9px;
-      }
-
-      .marketDetails {
-        padding-left: 9px;
-      }
-
       .gameName {
+        padding-left: 9px;
         font-size: 18px;
       }
 
-      .playStatus {
-        min-height: 52px;
-        font-size: 13px;
+      .gameNumber {
+        margin-left: 9px;
+      }
+
+      .gameTime {
+        padding-left: 9px;
+        font-size: 12px;
+      }
+
+      .status img {
+        width: 96px;
+        height: 52px;
       }
     }
   </style>
@@ -438,27 +380,20 @@
 
 <body>
 
-  <header class="topHeader">RK Bazar</header>
+  <header class="topHeader">BALAJI-DASS</header>
 
   <div class="toolbar">
-    <button id="menuBtn" onclick="handleMenuClick()" aria-label="Open menu">☰</button>
+    <div id="menuBtn" onclick="openMenu()">☰</div>
 
-    <div class="brandLogo" aria-label="BALAJI-DASS">
+    <div class="brandLogo">
       <strong>BALAJI-DASS</strong>
       <small>SATTA-KING</small>
     </div>
 
+    <div id="userId">ID: 0000</div>
+
+    <!-- CLICKABLE WALLET -->
     <div id="wallet" onclick="goWallet()">₹ 0</div>
-  </div>
-
-  <div id="userId">ID: 0000</div>
-
-  <div id="menuPanel" class="menuPanel">
-    <button onclick="go('deposit.html')">Add Money</button>
-    <button onclick="go('withdraw.html')">Withdraw</button>
-    <button onclick="goWallet()">Wallet</button>
-    <button onclick="go('profile.html')">Profile</button>
-    <button onclick="logout()">Logout</button>
   </div>
 
   <div class="actionBar">
@@ -467,12 +402,153 @@
     <div class="actionBtn share" onclick="shareApp()">Share</div>
   </div>
 
-  <div class="marketBar">
+  <div class="marketHeading">
     <span>▮ LIVE MARKETS</span>
-    <button class="refreshBtn" onclick="refreshMarkets()">⟳ Refresh</button>
+    <span>⟳ Refresh</span>
   </div>
 
   <div class="container" id="container"></div>
 
   <a class="whatsapp"
-     href="https://api.whatsapp.com/send?phone=919053
+     href="https://api.whatsapp.com/send?phone=919053922906"
+     target="_blank">💬</a>
+
+  <!-- Navigation -->
+  <div id="bottomNav">
+    <div class="navBtn active">Home</div>
+    <div class="navBtn">Game</div>
+    <div class="navBtn" onclick="goWallet()">Wallet</div>
+    <div class="navBtn">Profile</div>
+  </div>
+
+  <script src="menu.js"></script>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if(!user){
+      window.location.href = "index.html";
+    }
+
+    if(user){
+      document.getElementById("userId").innerText = "ID: " + user.id;
+    }
+
+    const client = supabase.createClient(
+      "https://katbdbzoufiblnnsoxkk.supabase.co",
+      "sb_publishable_--fdpQMmSlUyt2ywjUErgQ_LXGvQH-a"
+    );
+
+    async function loadWallet(){
+      const { data } = await client
+        .from("login")
+        .select("balance")
+        .eq("id", user.id)
+        .single();
+
+      if(data){
+        document.getElementById("wallet").innerText = "₹ " + data.balance;
+        document.getElementById("userId").innerText = "ID: " + user.id;
+      }
+    }
+
+    function checkStatus(openTime, closeTime){
+      if(!openTime || !closeTime) return false;
+
+      let now = new Date();
+
+      const [oh, om] = openTime.split(":");
+      const [ch, cm] = closeTime.split(":");
+
+      let open = new Date();
+      open.setHours(oh, om, 0);
+
+      let close = new Date();
+      close.setHours(ch, cm, 0);
+
+      if(close < open){
+        close.setDate(close.getDate() + 1);
+        if(now < open){
+          now.setDate(now.getDate() + 1);
+        }
+      }
+
+      return (now >= open && now <= close);
+    }
+
+    async function loadButtons(){
+
+      let { data } = await client
+        .from("Game result")
+        .select("name, number, open, close");
+
+      data.sort((a, b) => {
+        return checkStatus(b.open, b.close) - checkStatus(a.open, a.close);
+      });
+
+      let container = document.getElementById("container");
+      container.innerHTML = "";
+
+      data.forEach(item => {
+
+        let isOpen = checkStatus(item.open, item.close);
+
+        let btn = document.createElement("div");
+        btn.className = "btn";
+
+        btn.innerHTML = `
+          <div class="gameName">${item.name}</div>
+          <div class="gameNumber">${item.number || '**'}</div>
+          <div class="gameTime">${item.open} - ${item.close}</div>
+          <div class="status">
+            <img src="${isOpen
+              ? 'https://cdn-icons-png.flaticon.com/512/190/190411.png'
+              : 'https://cdn-icons-png.flaticon.com/512/463/463612.png'}">
+          </div>
+        `;
+
+        if(isOpen){
+          btn.onclick = () => {
+            localStorage.setItem("market", item.name);
+            window.location.href = "game.html";
+          };
+        } else {
+          btn.style.opacity = "0.6";
+        }
+
+        container.appendChild(btn);
+      });
+    }
+
+    function go(page){
+      window.location.href = page;
+    }
+
+    function shareApp(){
+      navigator.share({
+        title: "My App",
+        text: "Join now",
+        url: window.location.href
+      });
+    }
+
+    function goWallet(){
+      window.location.href = "wallet.html";
+    }
+
+    function logout(){
+      localStorage.removeItem("user");
+      window.location.href = "index.html";
+    }
+
+    loadWallet();
+    loadButtons();
+
+    setInterval(()=>{
+      loadButtons();
+      loadWallet();
+    },60000);
+  </script>
+
+</body>
+</html>
